@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "astro dev --port 3000 --force",
     "start": "astro preview --port 3000",
+    "prebuild": "node -p \"process.version\"",
     "build": "astro build",
     "preview": "astro preview --port 3000",
     "test": "node --test api/contact.test.js tests/astro-build.test.js",
@@ -32,7 +33,7 @@
     "nodemailer": "^8.0.7"
   },
   "engines": {
-    "node": ">=22.0.0"
+    "node": "24.x"
   },
   "devDependencies": {
     "astro": "^7.4.1"
