@@ -12,7 +12,7 @@
 - **Headless CMS Schema Parity:** Sanity.io (`services/cms/`) schemas aligned with Astro Content Collections.
 - **Hosting & Edge Delivery:** Vercel Edge Network (Primary) serving Astro's `dist/` output with clean URLs and security headers.
 - **API Runtime:** Vercel Serverless Functions (`/api/contact.js`) with honeypot bot trap (`bot_field`), IP rate limiting, and regional SMTP routing.
-- **Language / Automation:** Node.js 22+ (`node --test`) and Python 3.11+ for gate testing, SEO evals, and regression audits (`execution/`).
+- **Language / Automation:** Node.js 24.x (`node --test`) and Python 3.11+ for gate testing, SEO evals, and regression audits (`execution/`).
 
 ## 2. Environment Variables & Credentials
 - Stored securely in Vercel environment settings and `.env` / `.env.local` (gitignored).
