@@ -607,6 +607,7 @@ Three entities declared in `<script type="application/ld+json">`:
 
 ---
 
+
 ## 13. Deployment
 
 | Property       | Value                            |
@@ -621,7 +622,7 @@ Three entities declared in `<script type="application/ld+json">`:
 
 ## 14. Accessibility Conventions
 
-- All images **must** have descriptive `alt` attributes (empty `alt=""` only for decorative images)
+- All images **must** have descriptive `alt` attributes (empty `alt=""` only for decorative images).
 - Interactive elements must have `aria-label` or visible text (buttons, icon links)
 - `#site-navigation` uses semantic `<nav>` with `role` attributes
 - Mobile menu toggle: `aria-expanded` managed via JS
