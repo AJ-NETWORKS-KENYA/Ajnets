@@ -36,7 +36,7 @@ HEADER_MARKUP = """      <!-- Skip to main content link for accessibility -->
                         <a href="https://twitter.com/ajnetworks" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
                       </li>
                       <li>
-                        <a href="https://facebook.com/ajnetworks" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://web.facebook.com/ajnetworkskenya" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
                       </li>
                       <li>
                         <a href="https://linkedin.com/company/ajnetworks" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>

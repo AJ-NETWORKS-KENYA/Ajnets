@@ -670,7 +670,7 @@ The objective is not to imitate their branding, but to match their standards for
 # 24. Official Online Presence & Social Links
 
 - **Official Website:** https://ajnetworks.co
-- **Facebook:** https://facebook.com/ajnetworks
+- **Facebook:** https://web.facebook.com/ajnetworkskenya
 - **LinkedIn:** https://linkedin.com/company/ajnetworks
 - **YouTube:** https://www.youtube.com/@ajnets
 - **Pinterest:** https://pinterest.com/ajnetworks

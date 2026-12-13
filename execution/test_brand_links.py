@@ -7,7 +7,7 @@ DIST_DIR = os.path.join(ROOT_DIR, "dist")
 SCAN_DIR = DIST_DIR if os.path.isdir(DIST_DIR) else ROOT_DIR
 
 EXPECTED_SOCIAL_LINKS = [
-    "https://facebook.com/ajnetworks",
+    "https://web.facebook.com/ajnetworkskenya",
     "https://linkedin.com/company/ajnetworks",
     "https://www.youtube.com/@ajnets",
     "https://pinterest.com/ajnetworks"

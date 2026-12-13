@@ -651,7 +651,7 @@ _This document is the authoritative design reference for all AJNETWORKS web prop
 
 ## Social Media & Brand Links
 - **Website:** https://ajnetworks.co
-- **Facebook:** https://facebook.com/ajnetworks
+- **Facebook:** https://web.facebook.com/ajnetworkskenya
 - **LinkedIn:** https://linkedin.com/company/ajnetworks
 - **YouTube:** https://www.youtube.com/@ajnets
 - **Pinterest:** https://pinterest.com/ajnetworks

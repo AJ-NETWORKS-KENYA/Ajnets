@@ -38,7 +38,7 @@ def run_eval():
 
                 # Full check
                 if (all(l in content for l in [
-                    "https://facebook.com/ajnetworks",
+                    "https://web.facebook.com/ajnetworkskenya",
                     "https://linkedin.com/company/ajnetworks",
                     "https://www.youtube.com/@ajnets",
                     "https://pinterest.com/ajnetworks"
