@@ -133,7 +133,7 @@ HEADER = """
                   </ul>
                   <ul class="social-list">
                     <li><a href="https://twitter.com/ajnetworks" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter"></i></a></li>
-                    <li><a href="https://facebook.com/ajnetworks" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                    <li><a href="https://web.facebook.com/ajnetworkskenya" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>
                     <li><a href="https://linkedin.com/company/ajnetworks" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
                     <li><a href="https://instagram.com/ajnetworks" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
                   </ul>

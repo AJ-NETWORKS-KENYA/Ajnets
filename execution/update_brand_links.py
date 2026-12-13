@@ -4,14 +4,14 @@ import re
 ROOT_DIR = r"c:\My Web Sites\ajnets"
 
 SOCIAL_TOPBAR_HTML = """<ul class="social-list">
-<li><a aria-label="Facebook" href="https://facebook.com/ajnetworks" rel="noopener" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
+<li><a aria-label="Facebook" href="https://web.facebook.com/ajnetworkskenya" rel="noopener" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
 <li><a aria-label="LinkedIn" href="https://linkedin.com/company/ajnetworks" rel="noopener" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
 <li><a aria-label="YouTube" href="https://www.youtube.com/@ajnets" rel="noopener" target="_blank"><i class="fab fa-youtube"></i></a></li>
 <li><a aria-label="Pinterest" href="https://pinterest.com/ajnetworks" rel="noopener" target="_blank"><i class="fab fa-pinterest-p"></i></a></li>
 </ul>"""
 
 SOCIAL_FOOTER_HTML = """<ul class="social-list footer-social-list mt-3">
-<li><a aria-label="Facebook" href="https://facebook.com/ajnetworks" rel="noopener" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
+<li><a aria-label="Facebook" href="https://web.facebook.com/ajnetworkskenya" rel="noopener" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
 <li><a aria-label="LinkedIn" href="https://linkedin.com/company/ajnetworks" rel="noopener" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
 <li><a aria-label="YouTube" href="https://www.youtube.com/@ajnets" rel="noopener" target="_blank"><i class="fab fa-youtube"></i></a></li>
 <li><a aria-label="Pinterest" href="https://pinterest.com/ajnetworks" rel="noopener" target="_blank"><i class="fab fa-pinterest-p"></i></a></li>
@@ -34,7 +34,7 @@ SCHEMA_LD_JSON = """<!-- Schema.org Organization JSON-LD -->
     "addressCountry": "KE"
   },
   "sameAs": [
-    "https://facebook.com/ajnetworks",
+    "https://web.facebook.com/ajnetworkskenya",
     "https://linkedin.com/company/ajnetworks",
     "https://www.youtube.com/@ajnets",
     "https://pinterest.com/ajnetworks"
@@ -135,7 +135,7 @@ def update_docs():
 # 24. Official Online Presence & Social Links
 
 - **Official Website:** https://ajnetworks.co
-- **Facebook:** https://facebook.com/ajnetworks
+- **Facebook:** https://web.facebook.com/ajnetworkskenya
 - **LinkedIn:** https://linkedin.com/company/ajnetworks
 - **YouTube:** https://www.youtube.com/@ajnets
 - **Pinterest:** https://pinterest.com/ajnetworks
@@ -148,12 +148,12 @@ def update_docs():
     if os.path.exists(design_md):
         with open(design_md, "r", encoding="utf-8") as f:
             content = f.read()
-        if "https://facebook.com/ajnetworks" not in content:
+        if "https://web.facebook.com/ajnetworkskenya" not in content:
             content += """
 
 ## Social Media & Brand Links
 - **Website:** https://ajnetworks.co
-- **Facebook:** https://facebook.com/ajnetworks
+- **Facebook:** https://web.facebook.com/ajnetworkskenya
 - **LinkedIn:** https://linkedin.com/company/ajnetworks
 - **YouTube:** https://www.youtube.com/@ajnets
 - **Pinterest:** https://pinterest.com/ajnetworks
