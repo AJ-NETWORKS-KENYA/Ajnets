@@ -73,6 +73,13 @@ test('Astro Architecture & Build Verification Suite', async (t) => {
       assert.ok(html.includes('id="cookie-consent-banner"'), `Missing CookieConsent in dist/${relHtml}`);
     }
 
+    const privacyHtml = fs.readFileSync(path.join(DIST, 'company', 'privacy.html'), 'utf-8');
+    assert.ok(privacyHtml.includes('Metricool usage analytics'), 'Privacy policy does not disclose Metricool analytics');
+    assert.ok(privacyHtml.includes('viewport dimensions'), 'Privacy policy does not describe Metricool data collection');
+
+    const consentScript = fs.readFileSync(path.join(DIST, 'js', 'cookie-consent.js'), 'utf-8');
+    assert.ok(consentScript.includes('metricool-tracker-script'), 'Built consent script does not include Metricool tracking');
+
     assert.ok(fs.existsSync(path.join(DIST, 'style.min.css')), 'Missing dist/style.min.css');
     assert.ok(fs.existsSync(path.join(DIST, 'sitemap.xml')), 'Missing dist/sitemap.xml');
     assert.ok(fs.existsSync(path.join(DIST, 'robots.txt')), 'Missing dist/robots.txt');
@@ -87,6 +94,11 @@ test('Astro Architecture & Build Verification Suite', async (t) => {
         `Rewrite ${rule.source} -> ${rule.destination} points to missing ${targetHtml}`
       );
     }
+
+    const contentSecurityPolicy = vercelConfig.headers
+      .flatMap((rule) => rule.headers)
+      .find((header) => header.key === 'Content-Security-Policy')?.value;
+    assert.ok(contentSecurityPolicy?.includes('https://tracker.metricool.com'), 'CSP does not allow the Metricool tracker script');
   });
 
   await t.test('About Us page has clean Bootstrap grid nesting and zero stock template artifacts', () => {
@@ -97,6 +109,12 @@ test('Astro Architecture & Build Verification Suite', async (t) => {
     assert.ok(!aboutHtml.includes('Sarah Kimani'), 'About Us still contains commented-out dummy team member');
     assert.ok(!aboutHtml.includes('We hire and build your own remote dedicated development'), 'About Us still contains stock template copy');
     assert.ok(aboutHtml.includes('object-fit: cover'), 'About Us leadership portrait missing circular aspect-ratio styling');
+    assert.ok(aboutHtml.includes('/images/abraham-john.jpg'), 'About Us is missing the current founder headshot');
+    assert.ok(!aboutHtml.includes('/images/Member1.webp'), 'About Us still references the previous founder headshot');
+    assert.ok(aboutHtml.includes('https://aj.ajnetworks.co'), 'About Us is missing the founder portfolio link');
+    assert.ok(aboutHtml.includes('mailto:abraham@ajnetworks.co'), 'About Us is missing the founder email');
+    assert.ok(!aboutHtml.includes('mailto:abrahamjohn@ajnetworks.co'), 'About Us still references the previous founder email');
+    assert.ok(fs.existsSync(path.join(DIST, 'images', 'abraham-john.jpg')), 'Built site is missing the founder headshot asset');
   });
 });
 
