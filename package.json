@@ -30,12 +30,12 @@
   },
   "homepage": "https://github.com/AJ-NETWORKS-KENYA/Ajnets#readme",
   "dependencies": {
-    "nodemailer": "^8.0.7"
+    "nodemailer": "^10.6.7"
   },
   "engines": {
     "node": "24.x"
   },
   "devDependencies": {
-    "astro": "^7.4.1"
+    "astro": "^7.5.2"
   }
 }

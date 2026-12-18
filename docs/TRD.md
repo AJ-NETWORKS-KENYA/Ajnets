@@ -6,7 +6,7 @@
 ---
 
 ## 1. Tech Stack
-- **Static Site Generator & Framework:** Astro 5+ (`output: 'static'`, `build.format: 'file'`), shipping **0 KB** of client-side framework JavaScript by default.
+- **Static Site Generator & Framework:** Astro 7+ (`output: 'static'`, `build.format: 'file'`), shipping **0 KB** of client-side framework JavaScript by default.
 - **Content Layer:** Astro Content Collections (`src/content/`) with build-time Zod schema validation (`src/content.config.ts`) for `caseStudies`, `services`, `companyPages`, and `insights`.
 - **Frontend Styling & Interactions:** HTML5, Modern Vanilla CSS (`style.min.css`, Brand Book tokens), and progressively enhanced modular JavaScript.
 - **Headless CMS Schema Parity:** Sanity.io (`services/cms/`) schemas aligned with Astro Content Collections.
