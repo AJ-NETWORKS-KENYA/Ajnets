@@ -6,13 +6,13 @@
 ---
 
 ## 1. Tech Stack
-- **Static Site Generator & Framework:** Astro 5+ (`output: 'static'`, `build.format: 'file'`), shipping **0 KB** of client-side framework JavaScript by default.
+- **Static Site Generator & Framework:** Astro 7+ (`output: 'static'`, `build.format: 'file'`), shipping **0 KB** of client-side framework JavaScript by default.
 - **Content Layer:** Astro Content Collections (`src/content/`) with build-time Zod schema validation (`src/content.config.ts`) for `caseStudies`, `services`, `companyPages`, and `insights`.
 - **Frontend Styling & Interactions:** HTML5, Modern Vanilla CSS (`style.min.css`, Brand Book tokens), and progressively enhanced modular JavaScript.
 - **Headless CMS Schema Parity:** Sanity.io (`services/cms/`) schemas aligned with Astro Content Collections.
 - **Hosting & Edge Delivery:** Vercel Edge Network (Primary) serving Astro's `dist/` output with clean URLs and security headers.
 - **API Runtime:** Vercel Serverless Functions (`/api/contact.js`) with honeypot bot trap (`bot_field`), IP rate limiting, and regional SMTP routing.
-- **Language / Automation:** Node.js 22+ (`node --test`) and Python 3.11+ for gate testing, SEO evals, and regression audits (`execution/`).
+- **Language / Automation:** Node.js 24.x (`node --test`) and Python 3.11+ for gate testing, SEO evals, and regression audits (`execution/`).
 
 ## 2. Environment Variables & Credentials
 - Stored securely in Vercel environment settings and `.env` / `.env.local` (gitignored).

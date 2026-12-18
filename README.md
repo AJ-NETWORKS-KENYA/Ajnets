@@ -36,7 +36,7 @@ ajnets/
 ## 3. Quick Start & Commands
 
 ### Prerequisites
-- **Node.js:** `>= 22.0.0`
+- **Node.js:** `24.x`
 - **Python:** `>= 3.11` (with `beautifulsoup4` for HTML audits)
 
 ### Development & Build

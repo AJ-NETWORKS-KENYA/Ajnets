@@ -9,7 +9,7 @@
 
 ```
                     +-----------------------------------+
-                    |   Astro 5+ Build Pipeline (SSG)   |
+                    |   Astro 7+ Build Pipeline (SSG)   |
                     |  src/layouts + src/components +   |
                     |  src/content (Zod Collections)    |
                     +-----------------+-----------------+
@@ -47,7 +47,7 @@
 │   ├── layouts/             # BaseLayout.astro (Single Source of Truth for SEO <head>, Consent Mode, JSON-LD, Shell)
 │   └── pages/               # File-based routing generating all 25 static HTML entrypoints
 ├── tests/                   # Node.js gate tests for Astro build & Content Collections
-├── astro.config.mjs         # Astro 5 configuration + local Vercel clean-URL rewrite middleware
+├── astro.config.mjs         # Astro 7 configuration + local Vercel clean-URL rewrite middleware
 └── vercel.json              # Edge security headers, cleanUrls, redirects, and rewrites
 ```
 
