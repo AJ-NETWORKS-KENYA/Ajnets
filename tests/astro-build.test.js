@@ -73,6 +73,13 @@ test('Astro Architecture & Build Verification Suite', async (t) => {
       assert.ok(html.includes('id="cookie-consent-banner"'), `Missing CookieConsent in dist/${relHtml}`);
     }
 
+    const privacyHtml = fs.readFileSync(path.join(DIST, 'company', 'privacy.html'), 'utf-8');
+    assert.ok(privacyHtml.includes('Metricool usage analytics'), 'Privacy policy does not disclose Metricool analytics');
+    assert.ok(privacyHtml.includes('viewport dimensions'), 'Privacy policy does not describe Metricool data collection');
+
+    const consentScript = fs.readFileSync(path.join(DIST, 'js', 'cookie-consent.js'), 'utf-8');
+    assert.ok(consentScript.includes('metricool-tracker-script'), 'Built consent script does not include Metricool tracking');
+
     assert.ok(fs.existsSync(path.join(DIST, 'style.min.css')), 'Missing dist/style.min.css');
     assert.ok(fs.existsSync(path.join(DIST, 'sitemap.xml')), 'Missing dist/sitemap.xml');
     assert.ok(fs.existsSync(path.join(DIST, 'robots.txt')), 'Missing dist/robots.txt');
@@ -87,6 +94,11 @@ test('Astro Architecture & Build Verification Suite', async (t) => {
         `Rewrite ${rule.source} -> ${rule.destination} points to missing ${targetHtml}`
       );
     }
+
+    const contentSecurityPolicy = vercelConfig.headers
+      .flatMap((rule) => rule.headers)
+      .find((header) => header.key === 'Content-Security-Policy')?.value;
+    assert.ok(contentSecurityPolicy?.includes('https://tracker.metricool.com'), 'CSP does not allow the Metricool tracker script');
   });
 
   await t.test('About Us page has clean Bootstrap grid nesting and zero stock template artifacts', () => {

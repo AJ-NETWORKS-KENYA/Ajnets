@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Replaced the founder portrait and updated the founder's portfolio and direct email links.
+- Added consent-gated Metricool website analytics, CSP permission for its tracker script, and a privacy-policy disclosure.
 
 ### Changed
 - Updated Astro from 7.4 to 7.5 and Nodemailer from 8.0 to 10.6.
