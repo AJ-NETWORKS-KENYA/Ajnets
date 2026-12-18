@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Replaced the founder portrait and updated the founder's portfolio and direct email links.
 - Added consent-gated Metricool website analytics, CSP permission for its tracker script, and a privacy-policy disclosure.
 
 ### Changed
