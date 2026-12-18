@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Replaced the founder portrait and updated the founder's portfolio and direct email links.
+
 ### Changed
 - Updated Astro from 7.4 to 7.5 and Nodemailer from 8.0 to 10.6.
 - Updated technical architecture documentation to reflect Astro 7.

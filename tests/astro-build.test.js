@@ -97,6 +97,12 @@ test('Astro Architecture & Build Verification Suite', async (t) => {
     assert.ok(!aboutHtml.includes('Sarah Kimani'), 'About Us still contains commented-out dummy team member');
     assert.ok(!aboutHtml.includes('We hire and build your own remote dedicated development'), 'About Us still contains stock template copy');
     assert.ok(aboutHtml.includes('object-fit: cover'), 'About Us leadership portrait missing circular aspect-ratio styling');
+    assert.ok(aboutHtml.includes('/images/abraham-john.jpg'), 'About Us is missing the current founder headshot');
+    assert.ok(!aboutHtml.includes('/images/Member1.webp'), 'About Us still references the previous founder headshot');
+    assert.ok(aboutHtml.includes('https://aj.ajnetworks.co'), 'About Us is missing the founder portfolio link');
+    assert.ok(aboutHtml.includes('mailto:abraham@ajnetworks.co'), 'About Us is missing the founder email');
+    assert.ok(!aboutHtml.includes('mailto:abrahamjohn@ajnetworks.co'), 'About Us still references the previous founder email');
+    assert.ok(fs.existsSync(path.join(DIST, 'images', 'abraham-john.jpg')), 'Built site is missing the founder headshot asset');
   });
 });
 
