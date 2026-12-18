@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 1000);
     } else if (consentChoice === 'granted') {
         loadGoogleAnalytics();
+        loadMetricoolTracker();
     }
 
     function loadGoogleAnalytics() {
@@ -21,6 +22,20 @@ document.addEventListener('DOMContentLoaded', function() {
         script.id = 'gtag-script';
         script.async = true;
         script.src = 'https://www.googletagmanager.com/gtag/js?id=G-2E6LLT0TT7';
+        document.head.appendChild(script);
+    }
+
+    function loadMetricoolTracker() {
+        if (document.getElementById('metricool-tracker-script')) return;
+        const script = document.createElement('script');
+        script.id = 'metricool-tracker-script';
+        script.async = true;
+        script.src = 'https://tracker.metricool.com/resources/be.js';
+        script.onload = () => {
+            if (window.beTracker && typeof window.beTracker.t === 'function') {
+                window.beTracker.t({ hash: 'e46f6f1f548ef1c24cc120ed3c20a69b' });
+            }
+        };
         document.head.appendChild(script);
     }
 
@@ -39,6 +54,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if (granted) {
             loadGoogleAnalytics();
+            loadMetricoolTracker();
         }
 
         // Save to local storage
