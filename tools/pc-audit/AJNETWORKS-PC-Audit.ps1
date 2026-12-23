@@ -28,11 +28,16 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+$timestamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+$computer = $env:COMPUTERNAME
+
 if ([string]::IsNullOrWhiteSpace($OutputDirectory)) {
     $desktop = [Environment]::GetFolderPath('Desktop')
     if ([string]::IsNullOrWhiteSpace($desktop) -and $env:USERPROFILE) {
         $candidate = Join-Path $env:USERPROFILE 'Desktop'
-        if (Test-Path $candidate) { $desktop = $candidate }
+        try {
+            if (Test-Path $candidate -ErrorAction SilentlyContinue) { $desktop = $candidate }
+        } catch {}
     }
     $baseDir = if (-not [string]::IsNullOrWhiteSpace($desktop)) {
         $desktop
@@ -43,10 +48,15 @@ if ([string]::IsNullOrWhiteSpace($OutputDirectory)) {
     }
     $OutputDirectory = Join-Path $baseDir 'PC-Audits'
 }
-$timestamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-$computer = $env:COMPUTERNAME
+
 $reportDir = Join-Path $OutputDirectory "$computer-$timestamp"
-New-Item -ItemType Directory -Path $reportDir -Force | Out-Null
+try {
+    New-Item -ItemType Directory -Path $reportDir -Force | Out-Null
+} catch {
+    $fallbackBase = if ($PSScriptRoot) { $PSScriptRoot } else { $env:TEMP }
+    $reportDir = Join-Path (Join-Path $fallbackBase 'PC-Audits') "$computer-$timestamp"
+    New-Item -ItemType Directory -Path $reportDir -Force | Out-Null
+}
 
 $report = [ordered]@{
     GeneratedAt          = (Get-Date).ToString('o')
