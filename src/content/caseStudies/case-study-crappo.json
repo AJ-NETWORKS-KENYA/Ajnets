@@ -4,9 +4,8 @@
   "description": "Case study on developing a modern cryptocurrency platform with live market data integration and responsive UI by AJNETWORKS.",
   "canonicalUrl": "https://ajnetworks.co/case-study-crappo",
   "ogType": "article",
-  "ogImage": "https://ajnetworks.co/images/og-home.webp",
   "extraJsonLd": [
-    "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\",\n  \"headline\": \"AJNETWORKS Case Study & Insight\",\n  \"image\": \"https://ajnetworks.co/images/og-home.webp\",\n  \"author\": {\n    \"@type\": \"Person\",\n    \"name\": \"Abraham John\"\n  },\n  \"publisher\": {\n    \"@type\": \"Organization\",\n    \"name\": \"AJNETWORKS\",\n    \"logo\": {\n      \"@type\": \"ImageObject\",\n      \"url\": \"https://ajnetworks.co/images/logo.svg\"\n    }\n  }\n}"
+    "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\",\n  \"headline\": \"AJNETWORKS Case Study & Insight\",\n  \"image\": \"https://ajnetworks.co/images/og/ajnetworks-open-graph.png\",\n  \"author\": {\n    \"@type\": \"Person\",\n    \"name\": \"Abraham John\"\n  },\n  \"publisher\": {\n    \"@type\": \"Organization\",\n    \"name\": \"AJNETWORKS\",\n    \"logo\": {\n      \"@type\": \"ImageObject\",\n      \"url\": \"https://ajnetworks.co/images/logo.svg\"\n    }\n  }\n}"
   ],
   "extraHeadStyles": [],
   "extraFooterScripts": [],

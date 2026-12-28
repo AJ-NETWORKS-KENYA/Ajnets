@@ -4,7 +4,6 @@
   "description": "Cybersecurity and infrastructure assurance in Kenya. Vulnerability assessments, secure architecture, and compliance readiness by AJNETWORKS.",
   "canonicalUrl": "https://ajnetworks.co/cybersecurity",
   "ogType": "website",
-  "ogImage": "https://ajnetworks.co/images/og-home.webp",
   "extraJsonLd": [
     "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Service\",\n  \"name\": \"AJNETWORKS Consulting Service\",\n  \"provider\": {\n    \"@type\": \"Organization\",\n    \"name\": \"AJNETWORKS\"\n  }\n}"
   ],

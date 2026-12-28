@@ -4,9 +4,8 @@
   "description": "Case study on building an authenticated e-commerce application for herbal products with Kinde Auth, secure checkout, and inventory tracking.",
   "canonicalUrl": "https://ajnetworks.co/case-study-greenremedies",
   "ogType": "article",
-  "ogImage": "https://ajnetworks.co/images/og-home.webp",
   "extraJsonLd": [
-    "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\",\n  \"headline\": \"AJNETWORKS Case Study & Insight\",\n  \"image\": \"https://ajnetworks.co/images/og-home.webp\",\n  \"author\": {\n    \"@type\": \"Person\",\n    \"name\": \"Abraham John\"\n  },\n  \"publisher\": {\n    \"@type\": \"Organization\",\n    \"name\": \"AJNETWORKS\",\n    \"logo\": {\n      \"@type\": \"ImageObject\",\n      \"url\": \"https://ajnetworks.co/images/logo.svg\"\n    }\n  }\n}"
+    "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\",\n  \"headline\": \"AJNETWORKS Case Study & Insight\",\n  \"image\": \"https://ajnetworks.co/images/og/ajnetworks-open-graph.png\",\n  \"author\": {\n    \"@type\": \"Person\",\n    \"name\": \"Abraham John\"\n  },\n  \"publisher\": {\n    \"@type\": \"Organization\",\n    \"name\": \"AJNETWORKS\",\n    \"logo\": {\n      \"@type\": \"ImageObject\",\n      \"url\": \"https://ajnetworks.co/images/logo.svg\"\n    }\n  }\n}"
   ],
   "extraHeadStyles": [],
   "extraFooterScripts": [],

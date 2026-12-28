@@ -10,7 +10,16 @@ export interface Props {
   keywords?: string;
   canonicalUrl: string;
   ogType?: string;
+  ogTitle?: string;
+  ogDescription?: string;
   ogImage?: string;
+  ogImageAlt?: string;
+  ogImageWidth?: string | number;
+  ogImageHeight?: string | number;
+  twitterTitle?: string;
+  twitterDescription?: string;
+  twitterImage?: string;
+  twitterImageAlt?: string;
   preloadImage?: string;
   extraJsonLd?: string[];
   extraHeadStyles?: string[];
@@ -19,13 +28,37 @@ export interface Props {
   extraFooterScripts?: string[];
 }
 
+const SITE_URL = 'https://ajnetworks.co';
+const SITE_NAME = 'AJNETWORKS';
+const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og/ajnetworks-open-graph.png`;
+const DEFAULT_OG_IMAGE_ALT = 'AJNETWORKS — Connectivity, Innovation, Technology';
+const DEFAULT_OG_IMAGE_WIDTH = '1200';
+const DEFAULT_OG_IMAGE_HEIGHT = '630';
+
+function toAbsoluteHttpsUrl(value: string | undefined, fallback: string): string {
+  const candidate = value && value.trim() ? value.trim() : fallback;
+  if (/^https:\/\//i.test(candidate)) return candidate;
+  if (/^http:\/\//i.test(candidate)) return candidate.replace(/^http:\/\//i, 'https://');
+  if (candidate.startsWith('/')) return `${SITE_URL}${candidate}`;
+  return `${SITE_URL}/${candidate}`;
+}
+
 const {
   title,
   description,
   keywords = 'technology consulting Kenya, software engineering Nairobi, cybersecurity services, IT infrastructure, digital strategy consulting, custom software development East Africa',
   canonicalUrl,
   ogType = 'website',
-  ogImage = 'https://ajnetworks.co/images/og-home.webp',
+  ogTitle,
+  ogDescription,
+  ogImage,
+  ogImageAlt,
+  ogImageWidth = DEFAULT_OG_IMAGE_WIDTH,
+  ogImageHeight = DEFAULT_OG_IMAGE_HEIGHT,
+  twitterTitle,
+  twitterDescription,
+  twitterImage,
+  twitterImageAlt,
   preloadImage,
   extraJsonLd = [],
   extraHeadStyles = [],
@@ -33,6 +66,18 @@ const {
   wrapInSiteDiv = true,
   extraFooterScripts = [],
 } = Astro.props;
+
+const resolvedCanonicalUrl = toAbsoluteHttpsUrl(canonicalUrl, `${SITE_URL}/`);
+const resolvedOgTitle = ogTitle || title;
+const resolvedOgDescription = ogDescription || description;
+const resolvedOgImage = toAbsoluteHttpsUrl(ogImage, DEFAULT_OG_IMAGE);
+const resolvedOgImageAlt = ogImageAlt || DEFAULT_OG_IMAGE_ALT;
+const resolvedOgImageWidth = String(ogImageWidth);
+const resolvedOgImageHeight = String(ogImageHeight);
+const resolvedTwitterTitle = twitterTitle || resolvedOgTitle;
+const resolvedTwitterDescription = twitterDescription || resolvedOgDescription;
+const resolvedTwitterImage = toAbsoluteHttpsUrl(twitterImage, resolvedOgImage);
+const resolvedTwitterImageAlt = twitterImageAlt || resolvedOgImageAlt;
 
 const organizationSchema = JSON.stringify(
   {
@@ -128,16 +173,21 @@ const organizationSchema = JSON.stringify(
       }
     </script>
     <!-- Canonical & Open Graph -->
-    <link href={canonicalUrl} rel="canonical" />
+    <link href={resolvedCanonicalUrl} rel="canonical" />
     <meta content={ogType} property="og:type" />
-    <meta content={canonicalUrl} property="og:url" />
-    <meta content={title} property="og:title" />
-    <meta content={description} property="og:description" />
-    <meta content={ogImage} property="og:image" />
-    <meta content="AJNETWORKS" property="og:site_name" />
+    <meta content={resolvedCanonicalUrl} property="og:url" />
+    <meta content={resolvedOgTitle} property="og:title" />
+    <meta content={resolvedOgDescription} property="og:description" />
+    <meta content={resolvedOgImage} property="og:image" />
+    <meta content={resolvedOgImageWidth} property="og:image:width" />
+    <meta content={resolvedOgImageHeight} property="og:image:height" />
+    <meta content={resolvedOgImageAlt} property="og:image:alt" />
+    <meta content={SITE_NAME} property="og:site_name" />
     <meta content="summary_large_image" name="twitter:card" />
-    <meta content={title} name="twitter:title" />
-    <meta content={description} name="twitter:description" />
+    <meta content={resolvedTwitterTitle} name="twitter:title" />
+    <meta content={resolvedTwitterDescription} name="twitter:description" />
+    <meta content={resolvedTwitterImage} name="twitter:image" />
+    <meta content={resolvedTwitterImageAlt} name="twitter:image:alt" />
     {preloadImage && (
       <link as="image" fetchpriority="high" href={preloadImage} rel="preload" />
     )}

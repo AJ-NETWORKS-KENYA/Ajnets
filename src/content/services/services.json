@@ -4,7 +4,6 @@
   "description": "Explore AJNETWORKS consulting practices: Technology Strategy, Software Engineering, Cybersecurity, Infrastructure, and Performance SEO across East Africa.",
   "canonicalUrl": "https://ajnetworks.co/services",
   "ogType": "website",
-  "ogImage": "https://ajnetworks.co/images/og-home.webp",
   "extraJsonLd": [
     "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Service\",\n  \"name\": \"AJNETWORKS Consulting Service\",\n  \"provider\": {\n    \"@type\": \"Organization\",\n    \"name\": \"AJNETWORKS\"\n  }\n}"
   ],

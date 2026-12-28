@@ -116,5 +116,94 @@ test('Astro Architecture & Build Verification Suite', async (t) => {
     assert.ok(!aboutHtml.includes('mailto:abrahamjohn@ajnetworks.co'), 'About Us still references the previous founder email');
     assert.ok(fs.existsSync(path.join(DIST, 'images', 'abraham-john.jpg')), 'Built site is missing the founder headshot asset');
   });
+
+  await t.test('Open Graph & Twitter social metadata and PNG asset are valid across all 25 pages', () => {
+    const expectedOgImage = 'https://ajnetworks.co/images/og/ajnetworks-open-graph.png';
+    const expectedOgAlt = 'AJNETWORKS — Connectivity, Innovation, Technology';
+    const ogAssetPath = path.join(DIST, 'images', 'og', 'ajnetworks-open-graph.png');
+
+    assert.ok(fs.existsSync(ogAssetPath), 'Missing built OG image at dist/images/og/ajnetworks-open-graph.png');
+    const stat = fs.statSync(ogAssetPath);
+    assert.ok(stat.size > 0 && stat.size < 500 * 1024, `OG image must be < 500 KB, got ${stat.size} bytes`);
+
+    const countTag = (html, attr, key) => {
+      const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const re = new RegExp(`<meta[^>]*${attr}="${escaped}"[^>]*>`, 'gi');
+      return html.match(re) || [];
+    };
+
+    const getMetaContent = (tag) => {
+      const m = tag.match(/content="([^"]*)"/i);
+      return m ? m[1] : null;
+    };
+
+    const requiredOgProps = [
+      'og:type',
+      'og:url',
+      'og:title',
+      'og:description',
+      'og:image',
+      'og:image:width',
+      'og:image:height',
+      'og:image:alt',
+      'og:site_name',
+    ];
+    const requiredTwitterNames = [
+      'twitter:card',
+      'twitter:title',
+      'twitter:description',
+      'twitter:image',
+      'twitter:image:alt',
+    ];
+
+    for (const relHtml of EXPECTED_DIST_HTML) {
+      const html = fs.readFileSync(path.join(DIST, relHtml), 'utf-8');
+      assert.ok(!html.includes('og-home.webp'), `Stale og-home.webp reference remains in dist/${relHtml}`);
+
+      for (const prop of requiredOgProps) {
+        const matches = countTag(html, 'property', prop);
+        assert.strictEqual(matches.length, 1, `Expected exactly 1 ${prop} tag in dist/${relHtml}, found ${matches.length}`);
+      }
+      for (const name of requiredTwitterNames) {
+        const matches = countTag(html, 'name', name);
+        assert.strictEqual(matches.length, 1, `Expected exactly 1 ${name} tag in dist/${relHtml}, found ${matches.length}`);
+      }
+
+      const ogImage = getMetaContent(countTag(html, 'property', 'og:image')[0]);
+      const twImage = getMetaContent(countTag(html, 'name', 'twitter:image')[0]);
+      const ogUrl = getMetaContent(countTag(html, 'property', 'og:url')[0]);
+      const ogSite = getMetaContent(countTag(html, 'property', 'og:site_name')[0]);
+      const ogWidth = getMetaContent(countTag(html, 'property', 'og:image:width')[0]);
+      const ogHeight = getMetaContent(countTag(html, 'property', 'og:image:height')[0]);
+      const ogAlt = getMetaContent(countTag(html, 'property', 'og:image:alt')[0]);
+      const twCard = getMetaContent(countTag(html, 'name', 'twitter:card')[0]);
+      const twAlt = getMetaContent(countTag(html, 'name', 'twitter:image:alt')[0]);
+
+      assert.ok(ogImage && ogImage.startsWith('https://'), `og:image must be absolute HTTPS in dist/${relHtml}`);
+      assert.ok(twImage && twImage.startsWith('https://'), `twitter:image must be absolute HTTPS in dist/${relHtml}`);
+      assert.ok(ogUrl && ogUrl.startsWith('https://'), `og:url must be absolute HTTPS in dist/${relHtml}`);
+      assert.strictEqual(ogSite, 'AJNETWORKS', `Unexpected og:site_name in dist/${relHtml}`);
+      assert.strictEqual(ogWidth, '1200', `Unexpected og:image:width in dist/${relHtml}`);
+      assert.strictEqual(ogHeight, '630', `Unexpected og:image:height in dist/${relHtml}`);
+      assert.strictEqual(ogAlt, expectedOgAlt, `Unexpected og:image:alt in dist/${relHtml}`);
+      assert.strictEqual(twCard, 'summary_large_image', `Unexpected twitter:card in dist/${relHtml}`);
+      assert.strictEqual(twAlt, expectedOgAlt, `Unexpected twitter:image:alt in dist/${relHtml}`);
+    }
+
+    const homeHtml = fs.readFileSync(path.join(DIST, 'index.html'), 'utf-8');
+    assert.strictEqual(getMetaContent(countTag(homeHtml, 'property', 'og:type')[0]), 'website');
+    assert.strictEqual(getMetaContent(countTag(homeHtml, 'property', 'og:title')[0]), 'AJNETWORKS');
+    assert.strictEqual(
+      getMetaContent(countTag(homeHtml, 'property', 'og:description')[0]),
+      'Technology decisions that move businesses forward'
+    );
+    assert.strictEqual(getMetaContent(countTag(homeHtml, 'property', 'og:image')[0]), expectedOgImage);
+    assert.strictEqual(getMetaContent(countTag(homeHtml, 'name', 'twitter:title')[0]), 'AJNETWORKS');
+    assert.strictEqual(
+      getMetaContent(countTag(homeHtml, 'name', 'twitter:description')[0]),
+      'Technology decisions that move businesses forward'
+    );
+    assert.strictEqual(getMetaContent(countTag(homeHtml, 'name', 'twitter:image')[0]), expectedOgImage);
+  });
 });
 

@@ -4,7 +4,6 @@
   "description": "Enterprise networking and IT infrastructure services in Kenya. Network design, server management, VPNs, and infrastructure monitoring from AJNETWORKS.",
   "canonicalUrl": "https://ajnetworks.co/networking",
   "ogType": "website",
-  "ogImage": "https://ajnetworks.co/images/og-home.webp",
   "extraJsonLd": [
     "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Service\",\n  \"name\": \"AJNETWORKS Consulting Service\",\n  \"provider\": {\n    \"@type\": \"Organization\",\n    \"name\": \"AJNETWORKS\"\n  }\n}"
   ],
