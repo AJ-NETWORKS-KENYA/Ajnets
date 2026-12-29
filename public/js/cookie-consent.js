@@ -3,6 +3,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const acceptBtn = document.getElementById('btn-accept-cookies');
     const rejectBtn = document.getElementById('btn-reject-cookies');
     
+    const LINKEDIN_PARTNER_ID = '11642785';
+
     // Check if user has already made a choice
     const consentChoice = localStorage.getItem('consentChoice');
     
@@ -14,6 +16,7 @@ document.addEventListener('DOMContentLoaded', function() {
     } else if (consentChoice === 'granted') {
         loadGoogleAnalytics();
         loadMetricoolTracker();
+        loadLinkedInInsightTag();
     }
 
     function loadGoogleAnalytics() {
@@ -39,6 +42,40 @@ document.addEventListener('DOMContentLoaded', function() {
         document.head.appendChild(script);
     }
 
+    function loadLinkedInInsightTag() {
+        window._linkedin_consent_revoked = false;
+        window._linkedin_partner_id = LINKEDIN_PARTNER_ID;
+        window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+        if (window._linkedin_data_partner_ids.indexOf(LINKEDIN_PARTNER_ID) === -1) {
+            window._linkedin_data_partner_ids.push(LINKEDIN_PARTNER_ID);
+        }
+        if (typeof window.lintrk !== 'function' || window.lintrk._ajConsentGuard) {
+            const lintrkStub = function(a, b) {
+                if (window._linkedin_consent_revoked) return;
+                lintrkStub.q.push([a, b]);
+            };
+            lintrkStub.q = [];
+            window.lintrk = lintrkStub;
+        }
+        if (document.getElementById('linkedin-insight-script')) return;
+        const script = document.createElement('script');
+        script.id = 'linkedin-insight-script';
+        script.type = 'text/javascript';
+        script.async = true;
+        script.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+        document.head.appendChild(script);
+    }
+
+    function disableLinkedInInsightTag() {
+        window._linkedin_consent_revoked = true;
+        window._linkedin_partner_id = null;
+        window._linkedin_data_partner_ids = [];
+        const disabledLintrk = function() {};
+        disabledLintrk.q = [];
+        disabledLintrk._ajConsentGuard = true;
+        window.lintrk = disabledLintrk;
+    }
+
     function updateConsent(granted) {
         const status = granted ? 'granted' : 'denied';
         
@@ -55,6 +92,9 @@ document.addEventListener('DOMContentLoaded', function() {
         if (granted) {
             loadGoogleAnalytics();
             loadMetricoolTracker();
+            loadLinkedInInsightTag();
+        } else {
+            disableLinkedInInsightTag();
         }
 
         // Save to local storage

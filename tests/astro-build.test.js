@@ -244,8 +244,12 @@ test('Astro Architecture & Build Verification Suite', async (t) => {
 
     const homeHtml = fs.readFileSync(path.join(DIST, 'index.html'), 'utf-8');
     assert.ok(!homeHtml.includes('YOUR_LINKEDIN_PID'), 'Homepage must not contain YOUR_LINKEDIN_PID placeholder');
-    assert.ok(homeHtml.includes('_linkedin_partner_id = "11642785"'), 'Homepage missing verified LinkedIn Partner ID 11642785');
-    assert.ok(homeHtml.includes('px.ads.linkedin.com/collect/?pid=11642785'), 'Homepage missing LinkedIn noscript pixel');
+    assert.ok(!homeHtml.includes('_linkedin_partner_id'), 'Homepage must not inline unconditional LinkedIn Insight Tag');
+    assert.ok(!homeHtml.includes('px.ads.linkedin.com/collect/?pid=11642785'), 'Homepage must not emit unconditional LinkedIn noscript pixel');
+
+    const consentScript = fs.readFileSync(path.join(DIST, 'js', 'cookie-consent.js'), 'utf-8');
+    assert.ok(consentScript.includes('linkedin-insight-script'), 'Built consent script missing LinkedIn loader');
+    assert.ok(consentScript.includes('11642785'), 'Built consent script missing verified LinkedIn Partner ID 11642785');
   });
 });
 

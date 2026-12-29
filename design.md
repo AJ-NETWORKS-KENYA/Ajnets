@@ -414,7 +414,7 @@ ajnets/
 ### Exact JavaScript Load Order
 1. `/js/cookie-consent.js` (`defer`, in `<head>`) — gates GA4 and Metricool
 2. Inline Google Consent Mode v2 (`gtag('consent', 'default', ...)`) + `gtag('config', 'G-2E6LLT0TT7')`
-3. Inline LinkedIn Insight Tag (`_linkedin_partner_id = "11642785"`) + `<noscript>` pixel (`px.ads.linkedin.com/collect/?pid=11642785&fmt=gif`)
+3. Consent-gated analytics loaded dynamically by `/js/cookie-consent.js` only after `consentChoice === 'granted'`: GA4 (`G-2E6LLT0TT7`), Metricool (`https://tracker.metricool.com/resources/be.js`), and LinkedIn Insight Tag (`11642785`, `https://snap.licdn.com/li.lms-analytics/insight.min.js`)
 4. `/js/site-ui.js` (`defer`, end of body) — zero-jQuery UI controller
 5. Optional page-specific `extraFooterScripts`
 
@@ -445,7 +445,7 @@ Centralized in `src/layouts/BaseLayout.astro` with optional per-page overrides i
 | **Google Analytics 4** | `G-2E6LLT0TT7` | Consent Mode v2 deny-by-default; `gtag/js` loaded only after `consentChoice === 'granted'` |
 | **Metricool Tracker** | `https://tracker.metricool.com/resources/be.js` | Loaded only after `consentChoice === 'granted'` in `public/js/cookie-consent.js` (hash configured inside script) |
 | **Meta Domain Verification** | `r5liwwbty07nhozk87d1uwkz4fyp70` | `<meta name="facebook-domain-verification">` in `BaseLayout.astro` |
-| **LinkedIn Insight Tag** | `11642785` | Active in `BaseLayout.astro` (includes `<noscript>` tracking pixel); `YOUR_LINKEDIN_PID` placeholder removed |
+| **LinkedIn Insight Tag** | `11642785` | Consent-gated in `public/js/cookie-consent.js` (loads only after `consentChoice === 'granted'`; withdrawal clears partner IDs and disables future `lintrk` calls; duplicate script loads prevented) |
 | **Geolocation (Rwanda Banner)** | `https://ipapi.co/json/` | Homepage only; idle-loaded, 2.5s abort timeout |
 
 ---
@@ -504,7 +504,7 @@ Prioritized technical follow-ups (intentionally **not** modified during this doc
 | **P2** | **3 competing `:root` color palettes** | Open | Consolidate to one canonical CSS token block in a dedicated design pass |
 | **P3** | **Excessive Google Fonts `@import`s** | Open (`cookie-consent.css` **Fixed**) | `cookie-consent.css` switched to `'Nunito Sans'`; trimming unused `@import`s remains |
 | **P3** | **Legacy `LICENSE` email & unused `og-home.svg`** | **Fixed** | `LICENSE:66` updated to `hello@ajnetworks.co`; `public/images/og-home.svg` deleted |
-| **P3** | **LinkedIn Insight Tag placeholder** | **Fixed** | Replaced `YOUR_LINKEDIN_PID` with verified Partner ID `11642785` + regression test |
+| **P3** | **LinkedIn Insight Tag placeholder** | **Fixed** | Moved Partner ID `11642785` into `public/js/cookie-consent.js` behind opt-in consent gate with withdrawal & duplicate prevention + regression tests |
 | **P3** | **`AGENTS.md` size cap (> 24 KB)** | **Fixed** | Trimmed to `22,077` bytes (`1,923` bytes headroom under `24,000`-byte cap) |
 
 ---
