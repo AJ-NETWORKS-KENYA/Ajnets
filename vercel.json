@@ -28,6 +28,7 @@
     { "source": "/case-study-transitflow", "destination": "/portfolio/case-study-transitflow" }
   ],
   "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "ajnetworks.co" }], "destination": "https://www.ajnetworks.co/:path*", "permanent": true },
     { "source": "/web-development", "destination": "/software-engineering", "permanent": true },
     { "source": "/mobile-development", "destination": "/software-engineering", "permanent": true },
     { "source": "/solutions", "destination": "/services", "permanent": true },

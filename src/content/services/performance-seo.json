@@ -2,7 +2,7 @@
   "slug": "performance-seo",
   "title": "Performance Engineering & Technical SEO | AJNETWORKS",
   "description": "Performance optimization and technical SEO in Kenya. Core Web Vitals optimization, search visibility, and speed engineering by AJNETWORKS.",
-  "canonicalUrl": "https://ajnetworks.co/performance-seo",
+  "canonicalUrl": "https://www.ajnetworks.co/performance-seo",
   "ogType": "website",
   "extraJsonLd": [
     "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Service\",\n  \"name\": \"AJNETWORKS Consulting Service\",\n  \"provider\": {\n    \"@type\": \"Organization\",\n    \"name\": \"AJNETWORKS\"\n  }\n}"

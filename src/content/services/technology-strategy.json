@@ -2,7 +2,7 @@
   "slug": "technology-strategy",
   "title": "Technology & Digital Strategy Consulting | AJNETWORKS",
   "description": "Technology and digital strategy consulting in Kenya. Business analysis, systems audits, IT roadmaps, and vendor advisory from AJNETWORKS.",
-  "canonicalUrl": "https://ajnetworks.co/technology-strategy",
+  "canonicalUrl": "https://www.ajnetworks.co/technology-strategy",
   "ogType": "website",
   "extraJsonLd": [
     "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Service\",\n  \"name\": \"AJNETWORKS Consulting Service\",\n  \"provider\": {\n    \"@type\": \"Organization\",\n    \"name\": \"AJNETWORKS\"\n  }\n}"

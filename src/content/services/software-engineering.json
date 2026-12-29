@@ -2,7 +2,7 @@
   "slug": "software-engineering",
   "title": "Custom Software Engineering Services | AJNETWORKS",
   "description": "Custom software engineering in Kenya. Web applications, enterprise systems, and mobile platforms built with security-first architecture by AJNETWORKS.",
-  "canonicalUrl": "https://ajnetworks.co/software-engineering",
+  "canonicalUrl": "https://www.ajnetworks.co/software-engineering",
   "ogType": "website",
   "extraJsonLd": [
     "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Service\",\n  \"name\": \"AJNETWORKS Consulting Service\",\n  \"provider\": {\n    \"@type\": \"Organization\",\n    \"name\": \"AJNETWORKS\"\n  }\n}"

@@ -51,7 +51,7 @@ test('Astro Architecture & Build Verification Suite', async (t) => {
         assert.ok(data.slug, `[${col}/${file}] missing slug`);
         assert.ok(data.title && data.title.length >= 10, `[${col}/${file}] invalid title`);
         assert.ok(data.description && data.description.length >= 30, `[${col}/${file}] invalid description`);
-        assert.ok(data.canonicalUrl && data.canonicalUrl.startsWith('https://ajnetworks.co'), `[${col}/${file}] invalid canonicalUrl`);
+        assert.ok(data.canonicalUrl && data.canonicalUrl.startsWith('https://www.ajnetworks.co'), `[${col}/${file}] invalid canonicalUrl (expected https://www.ajnetworks.co)`);
         assert.ok(data.bodyHtml && data.bodyHtml.length > 0, `[${col}/${file}] empty bodyHtml`);
       }
     }
@@ -118,7 +118,7 @@ test('Astro Architecture & Build Verification Suite', async (t) => {
   });
 
   await t.test('Open Graph & Twitter social metadata and PNG asset are valid across all 25 pages', () => {
-    const expectedOgImage = 'https://ajnetworks.co/images/og/ajnetworks-open-graph.png';
+    const expectedOgImage = 'https://www.ajnetworks.co/images/og/ajnetworks-open-graph.png';
     const expectedOgAlt = 'AJNETWORKS — Connectivity, Innovation, Technology';
     const ogAssetPath = path.join(DIST, 'images', 'og', 'ajnetworks-open-graph.png');
 
@@ -179,9 +179,9 @@ test('Astro Architecture & Build Verification Suite', async (t) => {
       const twCard = getMetaContent(countTag(html, 'name', 'twitter:card')[0]);
       const twAlt = getMetaContent(countTag(html, 'name', 'twitter:image:alt')[0]);
 
-      assert.ok(ogImage && ogImage.startsWith('https://'), `og:image must be absolute HTTPS in dist/${relHtml}`);
-      assert.ok(twImage && twImage.startsWith('https://'), `twitter:image must be absolute HTTPS in dist/${relHtml}`);
-      assert.ok(ogUrl && ogUrl.startsWith('https://'), `og:url must be absolute HTTPS in dist/${relHtml}`);
+      assert.ok(ogImage && ogImage.startsWith('https://www.ajnetworks.co/'), `og:image must use https://www.ajnetworks.co/ in dist/${relHtml}`);
+      assert.ok(twImage && twImage.startsWith('https://www.ajnetworks.co/'), `twitter:image must use https://www.ajnetworks.co/ in dist/${relHtml}`);
+      assert.ok(ogUrl && ogUrl.startsWith('https://www.ajnetworks.co/'), `og:url must use https://www.ajnetworks.co/ in dist/${relHtml}`);
       assert.strictEqual(ogSite, 'AJNETWORKS', `Unexpected og:site_name in dist/${relHtml}`);
       assert.strictEqual(ogWidth, '1200', `Unexpected og:image:width in dist/${relHtml}`);
       assert.strictEqual(ogHeight, '630', `Unexpected og:image:height in dist/${relHtml}`);
@@ -204,6 +204,48 @@ test('Astro Architecture & Build Verification Suite', async (t) => {
       'Technology decisions that move businesses forward'
     );
     assert.strictEqual(getMetaContent(countTag(homeHtml, 'name', 'twitter:image')[0]), expectedOgImage);
+  });
+
+  await t.test('Favicon PNGs exist, hero image is eager, 404 canonical is valid, and legacy og-home.svg is removed', () => {
+    const homeHtml = fs.readFileSync(path.join(DIST, 'index.html'), 'utf-8');
+    assert.ok(homeHtml.includes('href="/images/favicon-96x96.png"'), 'Homepage missing favicon-96x96.png link');
+    assert.ok(homeHtml.includes('href="/images/apple-touch-icon.png"'), 'Homepage missing apple-touch-icon.png link');
+    assert.ok(!homeHtml.includes('favicon-96x96.webp'), 'Stale favicon-96x96.webp reference remains');
+    assert.ok(!homeHtml.includes('apple-touch-icon.webp'), 'Stale apple-touch-icon.webp reference remains');
+    assert.ok(fs.existsSync(path.join(DIST, 'images', 'favicon-96x96.png')), 'Missing dist/images/favicon-96x96.png');
+    assert.ok(fs.existsSync(path.join(DIST, 'images', 'apple-touch-icon.png')), 'Missing dist/images/apple-touch-icon.png');
+
+    const heroImgMatch = homeHtml.match(/<img[^>]*slide1-home1\.webp[^>]*>/i);
+    assert.ok(heroImgMatch, 'Homepage hero img not found');
+    assert.ok(!/loading="lazy"/i.test(heroImgMatch[0]), 'Homepage hero img must not use loading="lazy"');
+
+    const notFoundHtml = fs.readFileSync(path.join(DIST, '404.html'), 'utf-8');
+    assert.ok(!notFoundHtml.includes('href="https://www.ajnetworks.co/faq" rel="canonical"'), '404.html canonical must not point to /faq');
+    assert.ok(!notFoundHtml.includes('href="https://ajnetworks.co/faq" rel="canonical"'), '404.html canonical must not point to /faq');
+    assert.ok(!fs.existsSync(path.join(ROOT, 'public', 'images', 'og-home.svg')), 'Unused public/images/og-home.svg should be removed');
+  });
+
+  await t.test('Canonical domain consistency (www), apex-to-www redirect rule, and LinkedIn Insight Tag', () => {
+    const astroConfig = fs.readFileSync(path.join(ROOT, 'astro.config.mjs'), 'utf-8');
+    assert.ok(astroConfig.includes("site: 'https://www.ajnetworks.co'"), 'astro.config.mjs site must be https://www.ajnetworks.co');
+
+    const sitemap = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf-8');
+    assert.ok(!sitemap.includes('https://ajnetworks.co/'), 'sitemap.xml must not contain non-www URLs');
+    assert.ok(sitemap.includes('https://www.ajnetworks.co/'), 'sitemap.xml must use https://www.ajnetworks.co/');
+
+    const robots = fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf-8');
+    assert.ok(robots.includes('Sitemap: https://www.ajnetworks.co/sitemap.xml'), 'robots.txt must reference www sitemap');
+
+    const vercelConfig = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf-8'));
+    const apexRedirect = (vercelConfig.redirects || []).find(
+      (r) => r.permanent === true && Array.isArray(r.has) && r.has.some((h) => h.type === 'host' && h.value === 'ajnetworks.co')
+    );
+    assert.ok(apexRedirect && apexRedirect.destination.startsWith('https://www.ajnetworks.co'), 'vercel.json must permanently redirect apex ajnetworks.co to www');
+
+    const homeHtml = fs.readFileSync(path.join(DIST, 'index.html'), 'utf-8');
+    assert.ok(!homeHtml.includes('YOUR_LINKEDIN_PID'), 'Homepage must not contain YOUR_LINKEDIN_PID placeholder');
+    assert.ok(homeHtml.includes('_linkedin_partner_id = "11642785"'), 'Homepage missing verified LinkedIn Partner ID 11642785');
+    assert.ok(homeHtml.includes('px.ads.linkedin.com/collect/?pid=11642785'), 'Homepage missing LinkedIn noscript pixel');
   });
 });
 

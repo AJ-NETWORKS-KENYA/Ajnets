@@ -28,7 +28,7 @@ export interface Props {
   extraFooterScripts?: string[];
 }
 
-const SITE_URL = 'https://ajnetworks.co';
+const SITE_URL = 'https://www.ajnetworks.co';
 const SITE_NAME = 'AJNETWORKS';
 const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og/ajnetworks-open-graph.png`;
 const DEFAULT_OG_IMAGE_ALT = 'AJNETWORKS — Connectivity, Innovation, Technology';
@@ -37,10 +37,11 @@ const DEFAULT_OG_IMAGE_HEIGHT = '630';
 
 function toAbsoluteHttpsUrl(value: string | undefined, fallback: string): string {
   const candidate = value && value.trim() ? value.trim() : fallback;
-  if (/^https:\/\//i.test(candidate)) return candidate;
-  if (/^http:\/\//i.test(candidate)) return candidate.replace(/^http:\/\//i, 'https://');
-  if (candidate.startsWith('/')) return `${SITE_URL}${candidate}`;
-  return `${SITE_URL}/${candidate}`;
+  const normalized = candidate.replace(/^https?:\/\/ajnetworks\.co(?=\/|$)/i, SITE_URL);
+  if (/^https:\/\//i.test(normalized)) return normalized;
+  if (/^http:\/\//i.test(normalized)) return normalized.replace(/^http:\/\//i, 'https://');
+  if (normalized.startsWith('/')) return `${SITE_URL}${normalized}`;
+  return `${SITE_URL}/${normalized}`;
 }
 
 const {
@@ -84,8 +85,8 @@ const organizationSchema = JSON.stringify(
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'AJNETWORKS',
-    url: 'https://ajnetworks.co',
-    logo: 'https://ajnetworks.co/images/logo.svg',
+    url: 'https://www.ajnetworks.co',
+    logo: 'https://www.ajnetworks.co/images/logo.svg',
     description:
       'AJNETWORKS is an enterprise technology consultancy delivering strategic advisory, software engineering, cybersecurity, and IT infrastructure solutions across East Africa.',
     email: 'hello@ajnetworks.co',
@@ -119,9 +120,9 @@ const organizationSchema = JSON.stringify(
     <meta content="AJNETWORKS" name="author" />
     <title>{title}</title>
     <link href="/images/favicon.svg" rel="icon" type="image/svg+xml" />
-    <link href="/images/favicon-96x96.webp" rel="icon" sizes="96x96" type="image/png" />
+    <link href="/images/favicon-96x96.png" rel="icon" sizes="96x96" type="image/png" />
     <link href="/images/favicon.ico" rel="shortcut icon" />
-    <link href="/images/apple-touch-icon.webp" rel="apple-touch-icon" sizes="180x180" />
+    <link href="/images/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" />
     <link href="/images/site.webmanifest" rel="manifest" />
     <link href="/css/bootstrap.min.css" rel="stylesheet" />
     <link href="/css/font-awesome.min.css" rel="stylesheet" />
@@ -152,26 +153,35 @@ const organizationSchema = JSON.stringify(
     </script>
     <!-- LinkedIn Insight Tag -->
     <script is:inline type="text/javascript">
-      _linkedin_partner_id = "YOUR_LINKEDIN_PID";
-      if (_linkedin_partner_id && _linkedin_partner_id !== "YOUR_LINKEDIN_PID") {
-        window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
-        window._linkedin_data_partner_ids.push(_linkedin_partner_id);
-        (function (l) {
-          if (!l) {
-            window.lintrk = function (a, b) {
-              window.lintrk.q.push([a, b]);
-            };
-            window.lintrk.q = [];
-          }
-          var s = document.getElementsByTagName("script")[0];
-          var b = document.createElement("script");
-          b.type = "text/javascript";
-          b.async = true;
-          b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
-          s.parentNode.insertBefore(b, s);
-        })(window.lintrk);
-      }
+      _linkedin_partner_id = "11642785";
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(_linkedin_partner_id);
     </script>
+    <script is:inline type="text/javascript">
+      (function (l) {
+        if (!l) {
+          window.lintrk = function (a, b) {
+            window.lintrk.q.push([a, b]);
+          };
+          window.lintrk.q = [];
+        }
+        var s = document.getElementsByTagName("script")[0];
+        var b = document.createElement("script");
+        b.type = "text/javascript";
+        b.async = true;
+        b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
+        s.parentNode.insertBefore(b, s);
+      })(window.lintrk);
+    </script>
+    <noscript>
+      <img
+        height="1"
+        width="1"
+        style="display:none;"
+        alt=""
+        src="https://px.ads.linkedin.com/collect/?pid=11642785&fmt=gif"
+      />
+    </noscript>
     <!-- Canonical & Open Graph -->
     <link href={resolvedCanonicalUrl} rel="canonical" />
     <meta content={ogType} property="og:type" />

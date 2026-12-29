@@ -11,7 +11,9 @@ const rewriteMap = new Map(
   (vercelConfig.rewrites || []).map((r) => [r.source, r.destination])
 );
 const redirectMap = new Map(
-  (vercelConfig.redirects || []).map((r) => [r.source, r])
+  (vercelConfig.redirects || [])
+    .filter((r) => !r.has)
+    .map((r) => [r.source, r])
 );
 
 function attachVercelRouting(middlewares, isPreview = false) {
@@ -54,7 +56,7 @@ function attachVercelRouting(middlewares, isPreview = false) {
 }
 
 export default defineConfig({
-  site: 'https://ajnetworks.co',
+  site: 'https://www.ajnetworks.co',
   output: 'static',
   trailingSlash: 'never',
   build: {

@@ -2,10 +2,10 @@
   "slug": "case-study-transitflow",
   "title": "Transit Flow Logistics Case Study | AJNETWORKS",
   "description": "Case study on creating a high-performance, responsive logistics landing platform engineered with modular web architecture by AJNETWORKS.",
-  "canonicalUrl": "https://ajnetworks.co/case-study-transitflow",
+  "canonicalUrl": "https://www.ajnetworks.co/case-study-transitflow",
   "ogType": "article",
   "extraJsonLd": [
-    "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\",\n  \"headline\": \"AJNETWORKS Case Study & Insight\",\n  \"image\": \"https://ajnetworks.co/images/og/ajnetworks-open-graph.png\",\n  \"author\": {\n    \"@type\": \"Person\",\n    \"name\": \"Abraham John\"\n  },\n  \"publisher\": {\n    \"@type\": \"Organization\",\n    \"name\": \"AJNETWORKS\",\n    \"logo\": {\n      \"@type\": \"ImageObject\",\n      \"url\": \"https://ajnetworks.co/images/logo.svg\"\n    }\n  }\n}"
+    "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\",\n  \"headline\": \"AJNETWORKS Case Study & Insight\",\n  \"image\": \"https://www.ajnetworks.co/images/og/ajnetworks-open-graph.png\",\n  \"author\": {\n    \"@type\": \"Person\",\n    \"name\": \"Abraham John\"\n  },\n  \"publisher\": {\n    \"@type\": \"Organization\",\n    \"name\": \"AJNETWORKS\",\n    \"logo\": {\n      \"@type\": \"ImageObject\",\n      \"url\": \"https://www.ajnetworks.co/images/logo.svg\"\n    }\n  }\n}"
   ],
   "extraHeadStyles": [],
   "extraFooterScripts": [],
